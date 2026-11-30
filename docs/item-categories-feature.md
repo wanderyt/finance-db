@@ -45,8 +45,8 @@ The review summary shows each item's pair and 计税 / 免税 label.
 
 | File | Purpose |
 |---|---|
-| `src/db/tax.ts` | Tax status values and labels. |
-| `src/db/schema.ts` | `fin_items.tax_status` with a check constraint. |
+| `src/db/tax.ts` | Tax status labels and type guard. It re-exports `TAX_STATUSES` from `schema.ts`. |
+| `src/db/schema.ts` | `TAX_STATUSES` values and `fin_items.tax_status` with a check constraint. |
 | `src/repositories/fin-items.repository.ts` | `taxStatus`, `effectiveCategory`, and `effectiveSubcategory` in results, and the `effective` scope. |
 | `src/mcp/schemas.ts`, `src/mcp/tools/fin-write.ts` | Item pair and tax status fields for record assembly and creation. |
 | `migrations/007_add_item_tax_status.sql` | One-time SQL migration. |

@@ -1,4 +1,6 @@
-export const NECESSITY_LEVELS = ['essential', 'personal_priority', 'flexible', 'unexpected'] as const;
+import { NECESSITY_LEVELS } from './schema.js';
+
+export { NECESSITY_LEVELS };
 export type NecessityLevel = (typeof NECESSITY_LEVELS)[number];
 
 export const NECESSITY_LABELS: Record<NecessityLevel, string> = {

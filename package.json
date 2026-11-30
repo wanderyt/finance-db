@@ -1,6 +1,6 @@
 {
   "name": "finance-db",
-  "version": "1.15.0",
+  "version": "1.15.1",
   "description": "SQLite database operations with Drizzle ORM, Drizzle Studio, automated backups, and an MCP server for finance queries plus receipt-intake write tools",
   "main": "dist/index.js",
   "bin": {

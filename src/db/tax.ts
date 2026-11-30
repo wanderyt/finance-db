@@ -1,6 +1,7 @@
-// How a line item relates to sales tax. Matches new-finance's fin_items.tax_status.
-// Taxable goods receive a share of the record's tax, exempt goods do not, and tax lines hold the tax amount.
-export const TAX_STATUSES = ['taxable', 'exempt', 'tax'] as const;
+import { TAX_STATUSES } from './schema.js';
+
+// TAX_STATUSES lives in schema.ts. See the note there.
+export { TAX_STATUSES };
 export type TaxStatus = (typeof TAX_STATUSES)[number];
 
 export const TAX_STATUS_LABELS: Record<TaxStatus, string> = {

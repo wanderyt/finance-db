@@ -172,6 +172,8 @@ Full specification: [pocket-money-feature.md](pocket-money-feature.md).
 
 The system supports multiple SQLite databases via `databases.config.json`, each getting its own Drizzle Studio instance on a dedicated port (finance.db on 4983, task.db on 4984). The `StudioManagerService` handles dynamic config generation and process orchestration.
 
+Keep `src/db/schema.ts` free of local imports. `drizzle-kit studio` loads the schema with its own CommonJS loader. That loader cannot map a `./x.js` import to `./x.ts`, so a local import makes every Studio instance exit at startup. The container keeps running because the main app is still alive. For this reason, the enum value lists (`NECESSITY_LEVELS`, `TAX_STATUSES`) live in `schema.ts`. `src/db/necessity.ts` and `src/db/tax.ts` re-export them with their labels and type guards.
+
 ## 7. Deployment
 
 ### Docker on NAS
