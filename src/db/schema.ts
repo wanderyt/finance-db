@@ -1,7 +1,13 @@
 import { sqliteTable, text, integer, real, index, uniqueIndex, primaryKey, check } from 'drizzle-orm/sqlite-core';
 import { sql } from 'drizzle-orm';
-import { NECESSITY_LEVELS } from './necessity.js';
-import { TAX_STATUSES } from './tax.js';
+
+// Keep schema.ts free of local imports. drizzle-kit studio loads this file with its own CJS loader,
+// which cannot map a './x.js' specifier to './x.ts'. necessity.ts and tax.ts re-export these values.
+export const NECESSITY_LEVELS = ['essential', 'personal_priority', 'flexible', 'unexpected'] as const;
+
+// How a line item relates to sales tax. Matches new-finance's fin_items.tax_status.
+// Taxable goods receive a share of the record's tax, exempt goods do not, and tax lines hold the tax amount.
+export const TAX_STATUSES = ['taxable', 'exempt', 'tax'] as const;
 
 // Users table
 export const users = sqliteTable('users', {
